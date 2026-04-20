@@ -18,7 +18,6 @@ node_modules/
 
 1111Dockerfile
 commands.txt
-docker-compose.yml
 init.sql
 logs.bat
 
