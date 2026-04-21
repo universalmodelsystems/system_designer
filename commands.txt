@@ -1,0 +1,41 @@
+# Подключиться к контейнеру
+docker exec -it system_designer_web bash
+
+# Проверить подключение к БД
+python manage.py dbshell
+
+# Подключиться к PostgreSQL напрямую
+psql -h localhost -p 5432 -U postgres -d system_designer
+
+# Проверить подключение
+docker-compose exec web python manage.py check_db
+
+# Зайти в Django shell
+docker-compose exec web python manage.py shell
+
+# Собрать и запустить
+docker-compose up -d --build
+
+# Проверить подключение
+docker-compose exec web python manage.py migrate
+
+# 1. Остановите все
+docker-compose down
+
+# Если есть предупреждения о непримененных миграциях, создайте их сначала
+docker-compose exec web python manage.py makemigrations
+
+# Затем примените
+docker-compose exec web python manage.py migrate
+
+# Создание суперпользователя
+docker-compose exec web python manage.py createsuperuser
+
+# Покажите статус миграций
+docker-compose exec web python manage.py showmigrations
+
+# Покажите SQL которые будут выполнены
+docker-compose exec web python manage.py sqlmigrate django_app 0001
+
+# перезапустить сервисы
+docker-compose restart web frontend
